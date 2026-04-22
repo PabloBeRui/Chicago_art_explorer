@@ -1,4 +1,6 @@
 <section class="gallery">
+  <search-bar (search)="onSearch($event)"></search-bar>
+
   <div class="gallery__loading" *ngIf="isLoading">
     <p i18n="@@galleryLoading">Loading masterpieces...</p>
   </div>
@@ -10,8 +12,9 @@
         [src]="art.image_id | imageBuilder"
         [alt]="art.title"
         loading="lazy"
-      />´
+      />
       <!--?loading="lazy" para optimizar la carga de la red (Core Web Vitals).  -->
+      <!-- "Espera a cargar esta imagen hasta que el usuario haga scroll" -->
       <h2 class="gallery__title">{{ art.title }}</h2>
       <p class="gallery__artist">{{ art.artist_display || 'Unknown Artist' }}</p>
     </article>

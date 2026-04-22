@@ -4,8 +4,9 @@ export const routes: Routes = [
   {
     path: '',
         loadComponent: () =>
-      import('./features/gallery/gallery-list/gallery-list').then((m) => m.GalleryList),
+      import('./features/gallery/gallery-list/gallery-list').then((m) => m.GalleryListComponent),
   },
+  
   {
     // default redirect
     path: '**',

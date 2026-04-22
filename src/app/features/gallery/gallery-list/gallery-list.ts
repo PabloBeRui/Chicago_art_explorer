@@ -4,14 +4,15 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Artwork } from '../../../core/models/artwork.interface';
 import { NgFor, NgIf } from '@angular/common';
 import { ImageBuilderPipe } from '../../../core/pipes/image-builder-pipe';
+import { SearchBarComponent } from '../../search/search-bar/search-bar';
 
 @Component({
   selector: 'app-gallery-list',
-  imports: [NgFor, NgIf, ImageBuilderPipe],
+  imports: [NgFor, NgIf, ImageBuilderPipe, SearchBarComponent],
   templateUrl: './gallery-list.html',
   styleUrl: './gallery-list.scss',
 })
-export class GalleryList implements OnInit {
+export class GalleryListComponent implements OnInit {
   artworks: Artwork[] = [];
   isLoading: boolean = true;
 
@@ -19,18 +20,31 @@ export class GalleryList implements OnInit {
   private readonly _destroyRef = inject(DestroyRef);
 
   ngOnInit(): void {
-    this._artService
-      .getFeaturedArtworks()
-      .pipe(takeUntilDestroyed(this._destroyRef))
-      .subscribe({
-        next: (response) => {
-          this.artworks = response.data;
-          this.isLoading = false;
-        },
-        error: (err) => {
-          console.error('Error fetching artworks', err);
-          this.isLoading = false;
-        },
-      });
+    this.onSearch('');
+  }
+
+  /**
+   * Called when the search-bar emits a new term.
+   * Handles both featured loading and specific search.
+   */
+  onSearch(term: string): void {
+    this.isLoading = true;
+    const cleanTerm = term.trim();
+
+    const request$ =
+      cleanTerm === ''
+        ? this._artService.getFeaturedArtworks()
+        : this._artService.searchArtworks(cleanTerm);
+
+    request$.pipe(takeUntilDestroyed(this._destroyRef)).subscribe({
+      next: (response) => {
+        this.artworks = response.data;
+        this.isLoading = false;
+      },
+      error: (err) => {
+        console.error('Search error:', err);
+        this.isLoading = false;
+      },
+    });
   }
 }
