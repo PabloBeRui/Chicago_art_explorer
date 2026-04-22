@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output, inject, DestroyRef } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, inject, DestroyRef, Input } from '@angular/core';
 import { ReactiveFormsModule, FormControl } from '@angular/forms';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -11,6 +11,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
   styleUrl: './search-bar.scss',
 })
 export class SearchBarComponent implements OnInit {
+  @Input() placeholder: string = 'Search...';
 
   @Output() search = new EventEmitter<string>();
 
@@ -22,13 +23,10 @@ export class SearchBarComponent implements OnInit {
   ngOnInit(): void {
     // Escuchamos los cambios del input con operadores de filtrado
     this.searchControl.valueChanges
-      .pipe(
-        debounceTime(400),
-        distinctUntilChanged(), 
-        takeUntilDestroyed(this._destroyRef),
-      )
+      .pipe(debounceTime(400), distinctUntilChanged(), takeUntilDestroyed(this._destroyRef))
       .subscribe((value) => {
         this.search.emit(value || '');
       });
   }
 }
+

@@ -1,5 +1,5 @@
 <section class="gallery">
-  <search-bar (search)="onSearch($event)"></search-bar>
+  <search-bar placeholder="Search masterpieces, artists,styles..." (search)="onSearch($event)"></search-bar>
 
   <div class="gallery__loading" *ngIf="isLoading">
     <p i18n="@@galleryLoading">Loading masterpieces...</p>
