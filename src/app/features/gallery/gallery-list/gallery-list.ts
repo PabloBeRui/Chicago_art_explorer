@@ -3,10 +3,11 @@ import { ArtService } from '../../../core/services/art.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Artwork } from '../../../core/models/artwork.interface';
 import { NgFor, NgIf } from '@angular/common';
+import { ImageBuilderPipe } from '../../../core/pipes/image-builder-pipe';
 
 @Component({
   selector: 'app-gallery-list',
-  imports: [NgFor, NgIf],
+  imports: [NgFor, NgIf,ImageBuilderPipe],
   templateUrl: './gallery-list.html',
   styleUrl: './gallery-list.scss',
 })
