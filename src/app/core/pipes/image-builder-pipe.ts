@@ -16,7 +16,7 @@ export class ImageBuilderPipe implements PipeTransform {
   transform(imageId: string | null | undefined): string {
     if (!imageId) {
       // default placeholder image path if no image ID is provided
-      return '../../../assets/images/default-museum-chicago.jpg';
+      return 'assets/images/default-museum-chicago.jpg';
     }
     return `${this._baseUrl}/${imageId}/full/843,/0/default.jpg`;
   }

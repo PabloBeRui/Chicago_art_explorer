@@ -5,7 +5,7 @@ export interface Artwork {
   id: number;
   title: string;
   artist_display: string;
-  image_id: string;
+  image_id: string | null;
   date_display: string;
   thumbnail?: {
     alt_text: string;
