@@ -1,1 +1,15 @@
-<p>gallery-list works!</p>
+<section class="gallery">
+  <div class="gallery__loading" *ngIf="isLoading">
+    <p i18n="@@galleryLoading">Loading masterpieces...</p>
+  </div>
+
+  <div class="gallery__grid" *ngIf="!isLoading && artworks.length > 0">
+    <article class="gallery__card" *ngFor="let art of artworks">
+      <h2 class="gallery__title">{{ art.title }}</h2>
+      <p class="gallery__artist">{{ art.artist_display || 'Unknown Artist' }}</p>
+      <div class="gallery__image-placeholder">
+        <span class="gallery__image-id">ID: {{ art.image_id }}</span>
+      </div>
+    </article>
+  </div>
+</section>
