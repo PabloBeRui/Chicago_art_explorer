@@ -1,15 +1,18 @@
 import { Routes } from '@angular/router';
 
+
 export const routes: Routes = [
+  { path: '', redirectTo: 'gallery', pathMatch: 'full' },
   {
-    path: '',
-        loadComponent: () =>
+    path: 'gallery',
+    loadComponent: () =>
       import('./features/gallery/gallery-list/gallery-list').then((m) => m.GalleryListComponent),
   },
-  
   {
-    // default redirect
-    path: '**',
-    redirectTo: '',
+    path: 'artists',
+    loadComponent: () =>
+      import('./features/artists/artist-list/artist-list').then((m) => m.ArtistListComponent),
   },
+  { path: '**', redirectTo: 'gallery' }, 
 ];
+

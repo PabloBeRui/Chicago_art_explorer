@@ -7,7 +7,7 @@ import { ImageBuilderPipe } from '../../../core/pipes/image-builder-pipe';
 import { SearchBarComponent } from '../../search/search-bar/search-bar';
 
 @Component({
-  selector: 'app-gallery-list',
+  selector: 'gallery-list',
   imports: [NgFor, NgIf, ImageBuilderPipe, SearchBarComponent],
   templateUrl: './gallery-list.html',
   styleUrl: './gallery-list.scss',
