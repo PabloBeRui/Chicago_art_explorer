@@ -7,7 +7,7 @@ import { ImageBuilderPipe } from '../../../core/pipes/image-builder-pipe';
 
 @Component({
   selector: 'app-gallery-list',
-  imports: [NgFor, NgIf,ImageBuilderPipe],
+  imports: [NgFor, NgIf, ImageBuilderPipe],
   templateUrl: './gallery-list.html',
   styleUrl: './gallery-list.scss',
 })
@@ -34,5 +34,3 @@ export class GalleryList implements OnInit {
       });
   }
 }
-
-

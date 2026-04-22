@@ -10,7 +10,7 @@ export class ArtService {
   /** Base URL for the artworks endpoint */
   private readonly endpoint = 'https://api.artic.edu/api/v1/artworks';
 
-  constructor(private readonly http: HttpClient) {}
+  constructor(private readonly _http: HttpClient) {}
 
   /**
    * Fetches a list of featured artworks for the initial view.
@@ -19,6 +19,16 @@ export class ArtService {
    */
   getFeaturedArtworks(limit: number = 10): Observable<ArtworkResponse> {
     const url = `${this.endpoint}?limit=${limit}&fields=id,title,artist_display,image_id,date_display`;
-    return this.http.get<ArtworkResponse>(url);
+    return this._http.get<ArtworkResponse>(url);
+  }
+
+  /**
+   * Performs a search for artworks using a text term.
+   * @param query - The text entered by the user.
+   * @returns An Observable containing the paginated response from the API.
+   */
+  searchArtworks(query: string): Observable<ArtworkResponse> {
+    const searchUrl = `${this.endpoint}/search?q=${query}&fields=id,title,artist_display,image_id,date_display`;
+    return this._http.get<ArtworkResponse>(searchUrl);
   }
 }
