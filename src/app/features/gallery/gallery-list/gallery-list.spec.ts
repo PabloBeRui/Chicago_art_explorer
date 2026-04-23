@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { GalleryList } from './gallery-list';
+import { GalleryListComponent} from './gallery-list';
 
 describe('GalleryList', () => {
-  let component: GalleryList;
-  let fixture: ComponentFixture<GalleryList>;
+  let component: GalleryListComponent;
+  let fixture: ComponentFixture<GalleryListComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [GalleryList]
+      imports: [GalleryListComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(GalleryList);
+    fixture = TestBed.createComponent(GalleryListComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
