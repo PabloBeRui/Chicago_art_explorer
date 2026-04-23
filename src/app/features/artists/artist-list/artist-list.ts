@@ -1,11 +1,9 @@
 import { NgIf, NgFor } from '@angular/common';
 import { Component, DestroyRef, inject, OnInit } from '@angular/core';
-import { Artwork } from '../../../core/models/artwork.interface';
 import { ArtService } from '../../../core/services/art.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { subscribeOn } from 'rxjs';
 import { Artist } from '../../../core/models/artist.interface';
-import { SearchBarComponent } from '../../search/search-bar/search-bar';
+import { SearchBarComponent } from '../../../shared/components/search-bar/search-bar';
 
 @Component({
   selector: 'artist-list',

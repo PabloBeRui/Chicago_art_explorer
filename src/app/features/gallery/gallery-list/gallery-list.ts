@@ -4,7 +4,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Artwork } from '../../../core/models/artwork.interface';
 import { NgFor, NgIf } from '@angular/common';
 import { ImageBuilderPipe } from '../../../core/pipes/image-builder-pipe';
-import { SearchBarComponent } from '../../search/search-bar/search-bar';
+import { SearchBarComponent } from '../../../shared/components/search-bar/search-bar';
 
 @Component({
   selector: 'gallery-list',
