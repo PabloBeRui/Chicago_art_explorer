@@ -1,1 +1,13 @@
-<p>pagination works!</p>
+<div class="pagination" *ngIf="totalPages > 1">
+  <button class="pagination__btn" [disabled]="currentPage === 1" (click)="onPrevious()">
+    &laquo; Previous
+  </button>
+
+  <span class="pagination__info">
+    Page <strong>{{ currentPage }}</strong> of {{ totalPages }}
+  </span>
+
+  <button class="pagination__btn" [disabled]="currentPage === totalPages" (click)="onNext()">
+    Next &raquo;
+  </button>
+</div>
