@@ -1,1 +1,32 @@
-<p>artist-list works!</p>
+<section class="artists">
+  <search-bar
+    placeholder="Search by artist or fundation"
+    (search)="onSearch($event)">
+  </search-bar>
+
+  <div class="artists__loading" *ngIf="isLoading">
+    <p>Loading visionary minds...</p>
+  </div>
+
+  <div class="artists__grid" *ngIf="!isLoading && artists.length > 0">
+    <article class="artists__card" *ngFor="let artist of artists">
+
+      <div class="artists__avatar">
+        {{ getInitials(artist.title) }}
+      </div>
+
+      <div class="artists__info">
+        <h2 class="artists__name">{{ artist.title }}</h2>
+
+        <p class="artists__lifespan" *ngIf="artist.birth_date || artist.death_date">
+          {{ artist.birth_date || '?' }} - {{ artist.death_date || 'Present' }}
+        </p>
+      </div>
+
+    </article>
+  </div>
+
+  <div class="artists__empty" *ngIf="!isLoading && artists.length === 0">
+    <p>No artists found matching your criteria.</p>
+  </div>
+</section>
