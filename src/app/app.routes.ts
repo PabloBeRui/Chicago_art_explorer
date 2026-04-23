@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
 
-
 export const routes: Routes = [
   { path: '', redirectTo: 'gallery', pathMatch: 'full' },
   {
@@ -13,6 +12,10 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/artists/artist-list/artist-list').then((m) => m.ArtistListComponent),
   },
-  { path: '**', redirectTo: 'gallery' }, 
+  {
+    path: 'shop',
+    loadComponent: () =>
+      import('./features/shop/shop-list/shop-list').then((m) => m.ShopListComponent),
+  },
+  { path: '**', redirectTo: 'gallery' },
 ];
-
