@@ -3,7 +3,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
   selector: 'pagination',
-  imports: [NgIf,NgFor],
+  imports: [NgIf],
   templateUrl: './pagination.html',
   styleUrl: './pagination.scss',
 })

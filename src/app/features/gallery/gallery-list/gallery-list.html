@@ -1,8 +1,14 @@
 <section class="gallery">
-  <search-bar placeholder="Search masterpieces, artists,styles..." (search)="onSearch($event)"></search-bar>
+  <search-bar
+    placeholder="Search masterpieces, artists,styles..."
+    (search)="onSearch($event)"
+  ></search-bar>
 
   <div class="gallery__loading" *ngIf="isLoading">
     <p i18n="@@galleryLoading">Loading masterpieces...</p>
+  </div>
+  <div class="gallery__empty" *ngIf="!isLoading && artworks.length === 0">
+    <p i18n="@@galleryEmpty">No masterpieces found matching your criteria.</p>
   </div>
 
   <div class="gallery__grid" *ngIf="!isLoading && artworks.length > 0">
@@ -19,4 +25,10 @@
       <p class="gallery__artist">{{ art.artist_display || 'Unknown Artist' }}</p>
     </article>
   </div>
+  <pagination
+    *ngIf="!isLoading && artworks.length > 0"
+    [currentPage]="currentPage"
+    [totalPages]="totalPages"
+    (pageChange)="onPageChange($event)"
+  ></pagination>
 </section>
