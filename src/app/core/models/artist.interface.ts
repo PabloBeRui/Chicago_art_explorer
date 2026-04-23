@@ -11,8 +11,8 @@ export interface ArtistResponse {
   pagination: {
     total: number;
     limit: number;
-    offset: number;
-    total_pages: number; //TODO
-    current_page: number; //TODO
+    offset: number; //e.g., page 2 from 11 to 2 -> offset: 10
+    total_pages: number;
+    current_page: number;
   };
 }

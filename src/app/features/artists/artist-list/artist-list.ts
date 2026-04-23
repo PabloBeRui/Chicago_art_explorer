@@ -8,7 +8,7 @@ import { Pagination } from '../../../shared/components/pagination/pagination';
 
 @Component({
   selector: 'artist-list',
-  imports: [SearchBarComponent, NgIf, NgFor,Pagination],
+  imports: [SearchBarComponent, NgIf, NgFor, Pagination],
   templateUrl: './artist-list.html',
   styleUrl: './artist-list.scss',
 })

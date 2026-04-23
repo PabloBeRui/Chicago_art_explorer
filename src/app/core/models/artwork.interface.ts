@@ -22,7 +22,7 @@ export interface ArtworkResponse {
   pagination: {
     total: number;
     limit: number;
-    offset: number;
+    offset: number; //e.g., page 2 from 11 to 2 -> offset: 10
     total_pages: number;
     current_page: number;
   };
