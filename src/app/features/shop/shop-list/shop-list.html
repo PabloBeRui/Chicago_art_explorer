@@ -8,15 +8,11 @@
     </search-bar>
   </div>
 
-  <div class="shop__loading" *ngIf="isLoading">
-    <p i18n="@@shopLoading">Loading museum collection...</p>
-  </div>
-
-  <div class="shop__empty" *ngIf="!isLoading && products.length === 0">
+  <div class="shop__empty" *ngIf="products.length === 0">
     <p i18n="@@shopEmpty">No products found matching your search.</p>
   </div>
 
-  <div class="shop__grid" *ngIf="!isLoading && products.length > 0">
+  <div class="shop__grid" *ngIf="products.length > 0">
     <article class="shop__card" *ngFor="let product of products">
       <div class="shop__card-image-wrapper">
         <img
@@ -48,7 +44,7 @@
   </div>
 
   <pagination
-    *ngIf="!isLoading && products.length > 0"
+    *ngIf="products.length > 0"
     [currentPage]="currentPage"
     [totalPages]="totalPages"
     (pageChange)="onPageChange($event)"

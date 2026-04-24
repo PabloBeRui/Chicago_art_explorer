@@ -4,14 +4,11 @@
     (search)="onSearch($event)"
   ></search-bar>
 
-  <div class="gallery__loading" *ngIf="isLoading">
-    <p i18n="@@galleryLoading">Loading masterpieces...</p>
-  </div>
-  <div class="gallery__empty" *ngIf="!isLoading && artworks.length === 0">
+  <div class="gallery__empty" *ngIf="artworks.length === 0">
     <p i18n="@@galleryEmpty">No masterpieces found matching your criteria.</p>
   </div>
 
-  <div class="gallery__grid" *ngIf="!isLoading && artworks.length > 0">
+  <div class="gallery__grid" *ngIf="artworks.length > 0">
     <article class="gallery__card" *ngFor="let art of artworks">
       <img
         class="gallery__image"
@@ -26,7 +23,7 @@
     </article>
   </div>
   <pagination
-    *ngIf="!isLoading && artworks.length > 0"
+    *ngIf="artworks.length > 0"
     [currentPage]="currentPage"
     [totalPages]="totalPages"
     (pageChange)="onPageChange($event)"

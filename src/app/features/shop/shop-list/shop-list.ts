@@ -15,7 +15,6 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
 })
 export class ShopListComponent implements OnInit {
   products: Product[] = [];
-  isLoading: boolean = true;
   private readonly _defaultImage = 'assets/images/default-museum-chicago.jpg';
 
   // --- Filter and Pagination state ---
@@ -68,8 +67,6 @@ export class ShopListComponent implements OnInit {
   // ==========================================
 
   private loadProducts(): void {
-    this.isLoading = true;
-
     const request$ =
       this.currentQuery === ''
         ? this._shopService.getProducts(this.currentPage)
@@ -79,12 +76,10 @@ export class ShopListComponent implements OnInit {
       next: (response) => {
         this.products = response.data;
         this.totalPages = response.pagination?.total_pages || 1;
-        this.isLoading = false;
       },
       error: (err) => {
         console.error('Shop fetch error:', err);
         this.products = [];
-        this.isLoading = false;
       },
     });
   }

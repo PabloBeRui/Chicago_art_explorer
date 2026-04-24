@@ -4,7 +4,7 @@ import { ArtService } from '../../../core/services/art.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Artist } from '../../../core/models/artist.interface';
 import { SearchBarComponent } from '../../../shared/components/search-bar/search-bar';
-import {  PaginationComponent } from '../../../shared/components/pagination/pagination';
+import { PaginationComponent } from '../../../shared/components/pagination/pagination';
 
 @Component({
   selector: 'artist-list',
@@ -14,7 +14,6 @@ import {  PaginationComponent } from '../../../shared/components/pagination/pagi
 })
 export class ArtistListComponent implements OnInit {
   artists: Artist[] = [];
-  isLoading: boolean = true;
 
   // --- Pagination and search state ---
   currentPage: number = 1;
@@ -29,7 +28,6 @@ export class ArtistListComponent implements OnInit {
   }
 
   onSearch(term: string, page: number = 1): void {
-    this.isLoading = true;
     const cleanTerm = term.trim();
 
     // Save state
@@ -45,12 +43,10 @@ export class ArtistListComponent implements OnInit {
       next: (response) => {
         this.artists = response.data;
         this.totalPages = response.pagination.total_pages || 1;
-        this.isLoading = false;
       },
       error: (err) => {
         console.error('Artists search error:', err);
         this.artists = [];
-        this.isLoading = false;
       },
     });
   }

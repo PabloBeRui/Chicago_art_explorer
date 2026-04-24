@@ -5,7 +5,7 @@
     gap: 1.5rem;
     margin-bottom: 2rem;
 
-    // En escritorio, ponemos el buscador y el select en la misma línea
+    // En escritorio, el buscador se adapta en una sola fila
     @media (min-width: 768px) {
       flex-direction: row;
       align-items: center;
@@ -16,32 +16,6 @@
         flex: 1;
         max-width: 600px;
       }
-    }
-  }
-
-  &__category-filter {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  &__category-label {
-    font-weight: 600;
-    color: #333;
-  }
-
-  &__category-select {
-    padding: 0.8rem 1.2rem;
-    border: 2px solid #eee;
-    border-radius: 8px;
-    font-size: 1rem;
-    background-color: #fff;
-    cursor: pointer;
-    outline: none;
-    transition: border-color 0.2s ease;
-
-    &:focus {
-      border-color: #b50938;
     }
   }
 

@@ -15,7 +15,6 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
 })
 export class GalleryListComponent implements OnInit {
   artworks: Artwork[] = [];
-  isLoading: boolean = true;
 
   // --- Pagination and search state ---
   currentPage: number = 1;
@@ -34,7 +33,6 @@ export class GalleryListComponent implements OnInit {
    * Handles both featured loading and specific search.
    */
   onSearch(term: string, page: number = 1): void {
-    this.isLoading = true;
     const cleanTerm = term.trim();
 
     //save state
@@ -52,11 +50,9 @@ export class GalleryListComponent implements OnInit {
         this.artworks = response.data;
         //API returns pagination object
         this.totalPages = response.pagination.total_pages || 1;
-        this.isLoading = false;
       },
       error: (err) => {
         console.error('Search error:', err);
-        this.isLoading = false;
       },
     });
   }

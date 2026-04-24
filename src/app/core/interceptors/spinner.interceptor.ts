@@ -1,6 +1,6 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
-import { finalize } from 'rxjs/operators';
+import { delay, finalize } from 'rxjs/operators';
 import { SpinnerService } from '../services/spinner.service';
 
 /**
@@ -15,7 +15,9 @@ export const spinnerInterceptor: HttpInterceptorFn = (req, next) => {
 
   // 2. Pass the request to the next handler in the chain
   return next(req).pipe(
+    // delay(3000),
     // 3. finalize() guarantees the spinner hides whether the request succeeds or fails
     finalize(() => spinnerService.hide()),
   );
 };
+

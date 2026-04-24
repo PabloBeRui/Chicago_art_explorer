@@ -6,11 +6,7 @@
   >
   </search-bar>
 
-  <div class="artists__loading" *ngIf="isLoading">
-    <p i18n="@@artistLoading">Loading visionary minds...</p>
-  </div>
-
-  <div class="artists__grid" *ngIf="!isLoading && artists.length > 0">
+  <div class="artists__grid" *ngIf="artists.length > 0">
     <article class="artists__card" *ngFor="let artist of artists">
       <div class="artists__avatar">
         {{ getInitials(artist.title) }}
@@ -26,11 +22,11 @@
     </article>
   </div>
 
-  <div class="artists__empty" *ngIf="!isLoading && artists.length === 0">
+  <div class="artists__empty" *ngIf="artists.length === 0">
     <p i18n="@@artistEmpty">No artists found matching your criteria.</p>
   </div>
   <pagination
-    *ngIf="!isLoading && artists.length > 0"
+    *ngIf="artists.length > 0"
     [currentPage]="currentPage"
     [totalPages]="totalPages"
     (pageChange)="onPageChange($event)"
