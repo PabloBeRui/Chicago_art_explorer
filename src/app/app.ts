@@ -8,6 +8,4 @@ import { Navbar } from './core/layout/navbar/navbar';
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
-export class App {
-  protected readonly title = 'chicago-art-app';
-}
+export class App {}

@@ -1,4 +1,4 @@
-import { NgIf, NgFor } from '@angular/common';
+import { NgIf } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
@@ -8,12 +8,10 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
   styleUrl: './pagination.scss',
 })
 export class PaginationComponent {
-
   @Input() currentPage: number = 1;
 
   /**  API total alvailable pages */
   @Input() totalPages: number = 1;
-
 
   @Output() pageChange = new EventEmitter<number>();
 
@@ -29,5 +27,3 @@ export class PaginationComponent {
     }
   }
 }
-
-
