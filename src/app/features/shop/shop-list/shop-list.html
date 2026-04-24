@@ -1,1 +1,57 @@
-<p>shop-list works!</p>
+<section class="shop">
+  <div class="shop__filters">
+    <search-bar
+      i18n-placeholder="@@shopSearchPlaceholder"
+      placeholder="Search for posters, catalogs, souvenirs..."
+      (search)="onSearch($event)"
+    >
+    </search-bar>
+  </div>
+
+  <div class="shop__loading" *ngIf="isLoading">
+    <p i18n="@@shopLoading">Loading museum collection...</p>
+  </div>
+
+  <div class="shop__empty" *ngIf="!isLoading && products.length === 0">
+    <p i18n="@@shopEmpty">No products found matching your search.</p>
+  </div>
+
+  <div class="shop__grid" *ngIf="!isLoading && products.length > 0">
+    <article class="shop__card" *ngFor="let product of products">
+      <div class="shop__card-image-wrapper">
+        <img
+          class="shop__card-image"
+          [src]="product.image_url + '?w=400'"
+          (error)="onImageError($event)"
+          [alt]="product.title"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="shop__card-content">
+        <h2 class="shop__card-title">{{ product.title }}</h2>
+        <div class="shop__card-price">
+          {{ product.min_current_price | currency: 'USD' : 'symbol-narrow' }}
+        </div>
+
+        <a
+          [href]="product.web_url"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="shop__card-btn"
+          i18n="@@shopBuyBtn"
+        >
+          View in Store
+        </a>
+      </div>
+    </article>
+  </div>
+
+  <pagination
+    *ngIf="!isLoading && products.length > 0"
+    [currentPage]="currentPage"
+    [totalPages]="totalPages"
+    (pageChange)="onPageChange($event)"
+  >
+  </pagination>
+</section>

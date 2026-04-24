@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { ArtworkResponse } from '../models/artwork.interface';
@@ -11,7 +11,7 @@ export class ArtService {
   /** Base URL for the artworks endpoint */
   private readonly _endpoint = 'https://api.artic.edu/api/v1';
 
-  constructor(private readonly _http: HttpClient) {}
+  private readonly _http = inject(HttpClient);
 
   // ==========================================
   //? ARTWORKS

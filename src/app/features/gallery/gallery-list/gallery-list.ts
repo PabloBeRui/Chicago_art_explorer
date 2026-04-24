@@ -5,11 +5,11 @@ import { Artwork } from '../../../core/models/artwork.interface';
 import { NgFor, NgIf } from '@angular/common';
 import { ImageBuilderPipe } from '../../../core/pipes/image-builder-pipe';
 import { SearchBarComponent } from '../../../shared/components/search-bar/search-bar';
-import { Pagination } from '../../../shared/components/pagination/pagination';
+import { PaginationComponent } from '../../../shared/components/pagination/pagination';
 
 @Component({
   selector: 'gallery-list',
-  imports: [NgFor, NgIf, ImageBuilderPipe, SearchBarComponent, Pagination],
+  imports: [NgFor, NgIf, ImageBuilderPipe, SearchBarComponent, PaginationComponent],
   templateUrl: './gallery-list.html',
   styleUrl: './gallery-list.scss',
 })

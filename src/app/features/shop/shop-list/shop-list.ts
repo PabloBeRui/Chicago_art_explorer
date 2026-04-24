@@ -1,4 +1,4 @@
-import { NgIf, NgFor } from '@angular/common';
+import { NgIf, NgFor, CurrencyPipe } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Component, OnInit, inject, DestroyRef } from '@angular/core';
 import { Product } from '../../../core/models/product.interface';
@@ -8,22 +8,20 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
 
 @Component({
   selector: 'shop-list',
-  imports: [NgIf, NgFor, SearchBarComponent, PaginationComponent],
+  standalone: true,
+  imports: [NgIf, NgFor, CurrencyPipe, SearchBarComponent, PaginationComponent],
   templateUrl: './shop-list.html',
   styleUrl: './shop-list.scss',
 })
 export class ShopListComponent implements OnInit {
   products: Product[] = [];
   isLoading: boolean = true;
-
-  // --- Category options ---
-  categories: string[] = ['All', 'Book', 'Apparel', 'Jewelry', 'Accessories', 'Home', 'Toys'];
+  private readonly _defaultImage = 'assets/images/default-museum-chicago.jpg';
 
   // --- Filter and Pagination state ---
   currentPage: number = 1;
   totalPages: number = 1;
   currentQuery: string = '';
-  currentCategory: string = ''; // 'All' translates to an empty string in the API
 
   private readonly _shopService = inject(ShopService);
   private readonly _destroyRef = inject(DestroyRef);
@@ -34,22 +32,11 @@ export class ShopListComponent implements OnInit {
 
   // ==========================================
   // VIEW EVENTS
-  // =========================================
+  // ==========================================
 
   /** Triggered when the <search-bar> emits a new term */
   onSearch(term: string): void {
     this.currentQuery = term.trim();
-    this.currentPage = 1;
-    this.loadProducts();
-  }
-
-  /** Triggered when the category <select> value changes */
-  onCategoryChange(event: Event): void {
-    const selectElement = event.target as HTMLSelectElement;
-    const category = selectElement.value;
-
-    // "All" cleans the category filter for the API call
-    this.currentCategory = category === 'All' ? '' : category;
     this.currentPage = 1;
     this.loadProducts();
   }
@@ -61,24 +48,32 @@ export class ShopListComponent implements OnInit {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  /**
+   * Replaces a failed product image with a local fallback image.
+   * @param event - Native image error event from the template.
+   */
+  onImageError(event: Event): void {
+    const img = event.target as HTMLImageElement | null;
+    if (!img) {
+      return;
+    }
+
+    // Prevent loops if fallback image is also unavailable.
+    img.onerror = null;
+    img.src = this._defaultImage;
+  }
+
   // ==========================================
-  // Data fetching and state management
+  // DATA FETCHING & STATE MANAGEMENT
   // ==========================================
 
-  /**
-   * Reads current state (Query, Category, Page) and executes the corresponding API call
-   */
   private loadProducts(): void {
     this.isLoading = true;
-    // If both filters are empty, we call the general endpoint, otherwise the search endpoint
+
     const request$ =
-      this.currentQuery === '' && this.currentCategory === ''
-        ? this._shopService.getProducts(12, this.currentPage)
-        : this._shopService.searchProducts(
-            this.currentQuery,
-            this.currentCategory,
-            this.currentPage,
-          );
+      this.currentQuery === ''
+        ? this._shopService.getProducts(this.currentPage)
+        : this._shopService.searchProducts(this.currentQuery, this.currentPage);
 
     request$.pipe(takeUntilDestroyed(this._destroyRef)).subscribe({
       next: (response) => {

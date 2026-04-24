@@ -4,11 +4,11 @@ import { ArtService } from '../../../core/services/art.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Artist } from '../../../core/models/artist.interface';
 import { SearchBarComponent } from '../../../shared/components/search-bar/search-bar';
-import { Pagination } from '../../../shared/components/pagination/pagination';
+import {  PaginationComponent } from '../../../shared/components/pagination/pagination';
 
 @Component({
   selector: 'artist-list',
-  imports: [SearchBarComponent, NgIf, NgFor, Pagination],
+  imports: [SearchBarComponent, NgIf, NgFor, PaginationComponent],
   templateUrl: './artist-list.html',
   styleUrl: './artist-list.scss',
 })
