@@ -10,6 +10,9 @@
   &__logo {
     display: flex;
     flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
   }
 
   &__title {

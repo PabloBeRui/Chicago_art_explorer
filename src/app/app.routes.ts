@@ -1,7 +1,12 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'gallery', pathMatch: 'full' },
+  {
+    path: 'welcome',
+    title: 'ArtExplore | Bienvenido',
+    loadComponent: () => import('./features/welcome/welcome').then((m) => m.WelcomeComponent),
+  },
+  { path: '', redirectTo: 'welcome', pathMatch: 'full' },
   {
     path: 'gallery',
     loadComponent: () =>
@@ -17,5 +22,5 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/shop/shop-list/shop-list').then((m) => m.ShopListComponent),
   },
-  { path: '**', redirectTo: 'gallery' },
+  { path: '**', redirectTo: 'welcome' },
 ];

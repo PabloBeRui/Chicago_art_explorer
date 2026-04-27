@@ -1,0 +1,120 @@
+.welcome {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 80px); // Ajusta según la altura de tu header
+  background-color: #000;
+
+  &__hero {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  &__img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.1); // Pequeño zoom para dar profundidad
+  }
+
+  &__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.8));
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    color: #ffffff;
+    max-width: 800px;
+    padding: 2rem;
+  }
+
+  &__title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+  }
+
+  &__description {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+    color: #e5e7eb;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+  }
+
+  &__btn {
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+
+    &--primary {
+      background-color: #b50938;
+      color: #fff;
+
+      &:hover {
+        background-color: #8c072b;
+        transform: translateY(-2px);
+      }
+    }
+
+    &--outline {
+      background-color: transparent;
+      border-color: #fff;
+      color: #fff;
+
+      &:hover {
+        background-color: #fff;
+        color: #000;
+        transform: translateY(-2px);
+      }
+    }
+  }
+
+  &__footer {
+    padding: 1.5rem;
+    text-align: center;
+    background-color: #111;
+    color: #666;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+}
+
+// Responsivo rápido
+@media (max-width: 768px) {
+  .welcome__title {
+    font-size: 2.5rem;
+  }
+  .welcome__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .welcome__btn {
+    width: 100%;
+  }
+}
