@@ -5,13 +5,13 @@
     gap: 1.5rem;
     margin-bottom: 2rem;
 
-    // En escritorio, el buscador se adapta en una sola fila
+    // On desktop, the search bar adapts to a single row
     @media (min-width: 768px) {
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
 
-      // Hacemos que el buscador ocupe más espacio
+      // Make the search bar take up more space
       search-bar {
         flex: 1;
         max-width: 600px;
@@ -51,7 +51,7 @@
   &__card-image {
     max-width: 100%;
     max-height: 100%;
-    object-fit: contain; // Usamos contain para no recortar libros o posters
+    object-fit: contain; // Use contain to avoid cropping books or posters
   }
 
   &__card-content {
@@ -78,11 +78,11 @@
     color: #b50938;
     margin-bottom: 1.5rem;
 
-    // Eliminamos márgenes de la etiqueta <p> que viene inyectada de la API
+    // Remove margins from the <p> tag injected by the API
     p {
       margin: 0;
     }
-    // Damos estilo al <s> (descuentos) que viene de la API
+    // Style the <s> tag (discounts) coming from the API
     s {
       color: #999;
       font-weight: 400;

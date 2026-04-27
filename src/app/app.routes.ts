@@ -17,5 +17,10 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/shop/shop-list/shop-list').then((m) => m.ShopListComponent),
   },
+  {
+    path: 'tours',
+    loadComponent: () =>
+      import('./features/tours/tour-list/tour-list').then((m) => m.TourListComponent),
+  },
   { path: '**', redirectTo: 'gallery' },
 ];

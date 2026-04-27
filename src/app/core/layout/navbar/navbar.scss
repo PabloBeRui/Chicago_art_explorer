@@ -15,7 +15,7 @@
   &__title {
     margin: 0;
     font-size: 1.5rem;
-    color: #b50938; /* Rojo corporativo AIC */
+    color: #b50938; /* AIC corporate red */
     font-weight: 700;
   }
 
@@ -48,7 +48,7 @@
       color: #b50938;
     }
 
-    /* Clase dinámica inyectada por routerLinkActive */
+    /* Dynamic class injected by routerLinkActive */
     &--active {
       color: #b50938;
       border-bottom-color: #b50938;

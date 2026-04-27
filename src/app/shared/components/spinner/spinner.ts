@@ -25,3 +25,9 @@ export class SpinnerComponent implements OnInit {
   }
 }
 
+
+// private readonly destroy$ = new Subject<void>();
+
+// ngOnDestroy(): void {
+//     this.destroy$.next();
+//     this.destroy$.complete(); 

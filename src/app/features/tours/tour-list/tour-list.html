@@ -1,0 +1,60 @@
+<section class="tours">
+  <header class="tours__header">
+    <h1 i18n="@@toursTitle">Museum Tours</h1>
+    <p i18n="@@toursSubtitle">Discover the stories behind the masterpieces.</p>
+  </header>
+
+  <div class="tours__filters">
+    <search-bar 
+      placeholder="Search for architecture, history, magic..." 
+      (search)="onSearch($event)">
+    </search-bar>
+  </div>
+
+  <div class="tours__empty" *ngIf="tours.length === 0">
+    <p i18n="@@toursEmpty">No tours found matching your search.</p>
+  </div>
+
+  <div class="tours__grid" *ngIf="tours.length > 0">
+    <article class="tour-card" *ngFor="let tour of tours">
+      
+      <div class="tour-card__image-wrapper">
+        <img class="tour-card__image" [src]="tour.image" [alt]="tour.title" loading="lazy">
+      </div>
+
+      <div class="tour-card__content">
+        <h2 class="tour-card__title">{{ tour.title }}</h2>
+        
+        <div class="tour-card__description" [innerHTML]="tour.description"></div>
+
+        <div class="tour-card__actions">
+          <ng-container *ngIf="tour.intro_link; else noAudioAvailable">
+            <audio #audioPlayer [src]="tour.intro_link"></audio>
+
+            <button
+              class="tour-card__btn"
+              [ngClass]="{'tour-card__btn--playing': playingAudioId === tour.id}"
+              (click)="toggleAudio(tour.id, audioPlayer)">
+              {{ playingAudioId === tour.id ? '⏸ Pause Intro' : '▶ Listen to Intro' }}
+            </button>
+          </ng-container>
+
+          <ng-template #noAudioAvailable>
+            <p class="tour-card__audio-unavailable" i18n="@@tourAudioUnavailable">
+              Audio intro is currently unavailable.
+            </p>
+          </ng-template>
+        </div>
+      </div>
+
+    </article>
+  </div>
+
+  <pagination 
+    *ngIf="tours.length > 0"
+    [currentPage]="currentPage"
+    [totalPages]="totalPages"
+    (pageChange)="onPageChange($event)">
+  </pagination>
+
+</section>

@@ -1,0 +1,139 @@
+.tours {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+
+  &__header {
+    text-align: center;
+    margin-bottom: 2rem;
+
+    h1 {
+      font-size: 2.5rem;
+      color: #333;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      color: #666;
+      font-size: 1.1rem;
+    }
+  }
+
+  &__filters {
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  &__empty {
+    text-align: center;
+    padding: 3rem;
+    color: #666;
+    font-size: 1.2rem;
+  }
+
+  &__grid {
+    display: grid;
+    /* Responsive grid: 1 column on mobile, up to 3 on desktop */
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+}
+
+.tour-card {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  &__image-wrapper {
+    width: 100%;
+    height: 220px;
+    background-color: #f5f5f5;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__content {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  &__title {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+    color: #222;
+  }
+
+  &__description {
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+
+    /* Truncate text to 4 lines to keep card heights aligned */
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &__actions {
+    margin-top: auto;
+  }
+
+  &__btn {
+    width: 100%;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 4px;
+    background-color: #b50938; /* Corporate red */
+    color: white;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover:not(:disabled) {
+      background-color: #8c072b;
+    }
+
+    &--disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+
+    &--playing {
+      background-color: #333; /* Changes to dark gray/black while playing */
+
+      &:hover {
+        background-color: #000;
+      }
+    }
+  }
+
+  &__audio-unavailable {
+    margin: 0;
+    color: #666;
+    font-size: 0.9rem;
+  }
+}
