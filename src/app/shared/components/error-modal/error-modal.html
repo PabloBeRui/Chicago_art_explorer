@@ -1,0 +1,30 @@
+<div class="error-backdrop" *ngIf="currentError">
+  <div class="error-modal">
+
+    <header class="error-modal__header">
+      <span class="error-modal__icon">⚠️</span>
+      <h2 class="error-modal__title">Aviso del Sistema</h2>
+    </header>
+
+    <div class="error-modal__body">
+      <p>{{ currentError.message }}</p>
+    </div>
+
+    <footer class="error-modal__actions">
+      <button
+        *ngIf="currentError.isCritical"
+        class="error-modal__btn error-modal__btn--retry"
+        (click)="onRetry()">
+        Reintentar
+      </button>
+
+      <button
+        *ngIf="!currentError.isCritical"
+        class="error-modal__btn error-modal__btn--accept"
+        (click)="onAccept()">
+        Aceptar
+      </button>
+    </footer>
+
+  </div>
+</div>

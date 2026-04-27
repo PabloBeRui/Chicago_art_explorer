@@ -1,5 +1,6 @@
 import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { ArtService } from '../../../core/services/art.service';
+import { ErrorService } from '../../../core/services/error.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Artwork } from '../../../core/models/artwork.interface';
 import { NgFor, NgIf } from '@angular/common';
@@ -23,10 +24,21 @@ export class GalleryListComponent implements OnInit {
   currentQuery: string = '';
 
   private readonly _artService = inject(ArtService);
+  private readonly _errorService = inject(ErrorService);
   private readonly _destroyRef = inject(DestroyRef);
 
+  /**
+   * Loads initial data and listens to global retry events from the error modal.
+   */
   ngOnInit(): void {
     this.onSearch('');
+
+    this._errorService.retryAction$.pipe(takeUntilDestroyed(this._destroyRef)).subscribe({
+      next: () => {
+        // Retry the exact same query/page that was active when the error happened.
+        this.onSearch(this.currentQuery, this.currentPage);
+      },
+    });
   }
 
   /**

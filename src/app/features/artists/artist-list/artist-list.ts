@@ -1,10 +1,11 @@
 import { NgIf, NgFor } from '@angular/common';
 import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { ArtService } from '../../../core/services/art.service';
+import { ErrorService } from '../../../core/services/error.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Artist } from '../../../core/models/artist.interface';
 import { SearchBarComponent } from '../../../shared/components/search-bar/search-bar';
-import {  PaginationComponent } from '../../../shared/components/pagination/pagination';
+import { PaginationComponent } from '../../../shared/components/pagination/pagination';
 
 @Component({
   selector: 'artist-list',
@@ -22,10 +23,21 @@ export class ArtistListComponent implements OnInit {
   currentQuery: string = '';
 
   private readonly _artService = inject(ArtService);
+  private readonly _errorService = inject(ErrorService);
   private readonly _destroyRef = inject(DestroyRef);
 
+  /**
+   * Loads the first page and subscribes to global retry events.
+   */
   ngOnInit(): void {
     this.onSearch('');
+
+    this._errorService.retryAction$.pipe(takeUntilDestroyed(this._destroyRef)).subscribe({
+      next: () => {
+        // Re-run the last user context (query + page) after a retry action.
+        this.onSearch(this.currentQuery, this.currentPage);
+      },
+    });
   }
 
   onSearch(term: string, page: number = 1): void {

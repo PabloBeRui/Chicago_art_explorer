@@ -2,6 +2,7 @@ import { NgIf, NgFor, CurrencyPipe } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Component, OnInit, inject, DestroyRef } from '@angular/core';
 import { Product } from '../../../core/models/product.interface';
+import { ErrorService } from '../../../core/services/error.service';
 import { ShopService } from '../../../core/services/shop.service';
 import { SearchBarComponent } from '../../../shared/components/search-bar/search-bar';
 import { PaginationComponent } from '../../../shared/components/pagination/pagination';
@@ -24,10 +25,21 @@ export class ShopListComponent implements OnInit {
   currentQuery: string = '';
 
   private readonly _shopService = inject(ShopService);
+  private readonly _errorService = inject(ErrorService);
   private readonly _destroyRef = inject(DestroyRef);
 
+  /**
+   * Loads initial products and listens to retry events triggered by the error modal.
+   */
   ngOnInit(): void {
     this.loadProducts();
+
+    this._errorService.retryAction$.pipe(takeUntilDestroyed(this._destroyRef)).subscribe({
+      next: () => {
+        // Retry with the same filter and pagination state.
+        this.loadProducts();
+      },
+    });
   }
 
   // ==========================================

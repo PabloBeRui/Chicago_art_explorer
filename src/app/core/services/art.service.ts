@@ -26,6 +26,8 @@ export class ArtService {
   getFeaturedArtworks(limit: number = 12, page: number = 1): Observable<ArtworkResponse> {
     const url = `${this._endpoint}/artworks?page=${page}&limit=${limit}&fields=id,title,artist_display,image_id,date_display`;
     return this._http.get<ArtworkResponse>(url);
+
+
   }
 
   /**
@@ -65,3 +67,9 @@ export class ArtService {
     return this._http.get<ArtistResponse>(searchUrl);
   }
 }
+
+
+
+ //!  petición real a un servidor diseñado para devolver siempre un Error 500 u otro
+    // const url = 'https://httpstat.us/500';
+    // return this._http.get<ArtworkResponse>(url);
