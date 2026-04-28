@@ -25,11 +25,11 @@ export class ArtistListComponent implements OnInit {
   private readonly _artService = inject(ArtService);
   private readonly _errorService = inject(ErrorService);
   private readonly _destroyRef = inject(DestroyRef);
-
   /**
    * Loads the first page and subscribes to global retry events.
    */
   ngOnInit(): void {
+    this._errorService.resetRetryAttempts();
     this.onSearch('');
 
     this._errorService.retryAction$.pipe(takeUntilDestroyed(this._destroyRef)).subscribe({
@@ -58,6 +58,7 @@ export class ArtistListComponent implements OnInit {
         this.artists = response.data;
         this.totalPages = response.pagination.total_pages || 1;
         this.isLoading = false;
+        this._errorService.resetRetryAttempts();
       },
       error: (err) => {
         console.error('Artists search error:', err);

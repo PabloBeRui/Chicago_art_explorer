@@ -8,6 +8,8 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   const errorService = inject(ErrorService);
 
   return next(req).pipe(
+    // RxJS operator triggered only by HTTP error statuses (4xx, 5xx) or network connectivity issues (status 0)
+    // Successful responses (2xx) bypass this block entirely
     catchError((error: HttpErrorResponse) => {
       let uiMessage = '';
       let isCritical = false;

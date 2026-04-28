@@ -1,13 +1,11 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { BehaviorSubject, Subject } from 'rxjs';
-
 
 export interface AppError {
   message: string;
   isCritical: boolean;
 }
-
-
 
 @Injectable({
   providedIn: 'root',
@@ -15,13 +13,16 @@ export interface AppError {
 export class ErrorService {
   private readonly _errorState = new BehaviorSubject<AppError | null>(null);
   public errorState$ = this._errorState.asObservable();
-  //notify components retry action
+  //event that notifies components about retry action
   private readonly _retryAction = new Subject<void>();
   public retryAction$ = this._retryAction.asObservable();
+  private readonly _router = inject(Router);
+  private _retryCount = 0;
   /**
-   * Shows an error in the application.
+   * Shows an error in the application. Called by interceptors
+   * or components when they want to display an error message to the user.
    * @param message The text to display.
-   * @param isCritical If true, the view should display a blocking Modal. If false, a Toast.
+   * @param isCritical If true, retry button, false, accept.
    */
 
   showError(message: string, isCritical: boolean = false): void {
@@ -32,8 +33,19 @@ export class ErrorService {
    * Clears the current error and hides the modal/toast.
    */
 
-  cleanError(): void {
-    this._errorState.next(null);
+  cleanError(preserveRetryCount: boolean = false): void {
+    this._errorState.next(null); //close modal
+    //true when we want to keep the retry count
+    if (!preserveRetryCount) {
+      this.resetRetryAttempts();
+    }
+  }
+
+  /**
+   * Resets the retry counter used to decide when to return to the welcome screen.
+   */
+  resetRetryAttempts(): void {
+    this._retryCount = 0;
   }
 
   /**
@@ -41,16 +53,23 @@ export class ErrorService {
    */
 
   triggerRetry(): void {
-    this.cleanError();
+    this._retryCount++;
+    this.cleanError(true);
 
-    if (this._retryAction.observed) {
-      this._retryAction.next();
+    if (this._retryCount >= 3) {
+      this.resetRetryAttempts();
+      //void ignore the return value
+      void this._router.navigate(['/welcome']);
       return;
     }
 
-    // Fallback: if no feature listens to retryAction$, retry by reloading the current page.
-    window.location.reload();
+    if (this._retryAction.observed) {
+      // Check if at least one component is listening to the retry event
+      this._retryAction.next(); // Notify subscribers to re-execute their data fetching logic
+      return; // Exit to prevent the fallback redirection from executing
+    }
+
+    // Fallback: if no feature listens to retryAction$, stay inside the Angular app.
+    void this._router.navigate(['/welcome']);
   }
-
-
 }

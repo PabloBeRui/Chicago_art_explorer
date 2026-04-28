@@ -1,10 +1,11 @@
 import { Routes } from '@angular/router';
+import { WelcomeComponent } from './features/welcome/welcome';
 
 export const routes: Routes = [
   {
     path: 'welcome',
     title: 'ArtExplore | Bienvenido',
-    loadComponent: () => import('./features/welcome/welcome').then((m) => m.WelcomeComponent),
+    component: WelcomeComponent,
   },
   { path: '', redirectTo: 'welcome', pathMatch: 'full' },
   {
@@ -19,8 +20,7 @@ export const routes: Routes = [
   },
   {
     path: 'shop',
-    loadComponent: () =>
-      import('./features/shop/shop-list/shop-list').then((m) => m.ShopListComponent),
+    loadComponent: () => import('./features/shop/shop-list/shop-list').then((m) => m.ShopListComponent),
   },
   { path: '**', redirectTo: 'welcome' },
 ];

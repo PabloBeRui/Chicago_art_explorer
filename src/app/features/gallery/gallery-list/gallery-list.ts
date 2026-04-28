@@ -31,8 +31,9 @@ export class GalleryListComponent implements OnInit {
    * Loads initial data and listens to global retry events from the error modal.
    */
   ngOnInit(): void {
+    this._errorService.resetRetryAttempts();
     this.onSearch('');
-
+//retry subscription
     this._errorService.retryAction$.pipe(takeUntilDestroyed(this._destroyRef)).subscribe({
       next: () => {
         // Retry the exact same query/page that was active when the error happened.
@@ -65,6 +66,7 @@ export class GalleryListComponent implements OnInit {
         //API returns pagination object
         this.totalPages = response.pagination.total_pages || 1;
         this.isLoading = false;
+        this._errorService.resetRetryAttempts();
       },
       error: (err) => {
         console.error('Search error:', err);

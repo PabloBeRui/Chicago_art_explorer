@@ -32,6 +32,7 @@ export class ShopListComponent implements OnInit {
    * Loads initial products and listens to retry events triggered by the error modal.
    */
   ngOnInit(): void {
+    this._errorService.resetRetryAttempts();
     this.loadProducts();
 
     this._errorService.retryAction$.pipe(takeUntilDestroyed(this._destroyRef)).subscribe({
@@ -55,6 +56,16 @@ export class ShopListComponent implements OnInit {
 
   /** Triggered when the <pagination> component emits a new page */
   onPageChange(newPage: number): void {
+    // Shop pagination is backed by the local cache, so there is no HTTP request here.
+    // When the browser is offline, we surface the error directly through the shared service.
+    if (!navigator.onLine) {
+      this._errorService.showError(
+        'Parece que no tienes conexión a internet. Por favor, revisa tu red e inténtalo de nuevo.',
+        true,
+      );
+      return;
+    }
+
     this.currentPage = newPage;
     this.loadProducts();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -79,7 +90,19 @@ export class ShopListComponent implements OnInit {
   // DATA FETCHING & STATE MANAGEMENT
   // ==========================================
 
+  /**
+   * Shows the shared offline error message for pagination changes.
+   * The modal can retry up to three times before the service redirects to welcome.
+   */
+  private _showOfflinePaginationError(): void {
+    this._errorService.showError(
+      'Parece que no tienes conexión a internet. Por favor, revisa tu red e inténtalo de nuevo.',
+      true,
+    );
+  }
+
   private loadProducts(): void {
+    // The catalog comes from the in-memory cache after the first fetch.
     this.isLoading = true;
 
     const request$ =
@@ -92,6 +115,7 @@ export class ShopListComponent implements OnInit {
         this.products = response.data;
         this.totalPages = response.pagination?.total_pages || 1;
         this.isLoading = false;
+        this._errorService.resetRetryAttempts();
       },
       error: (err) => {
         console.error('Shop fetch error:', err);
